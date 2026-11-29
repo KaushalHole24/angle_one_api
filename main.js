@@ -1,5 +1,11 @@
+require('dotenv').config();
+
+const apiKey = process.env.API_KEY;
+const clientId = process.env.CLIENT_ID;
+const totpSecret = process.env.TOTP_SECRET;
+
 const axios = require('axios');
-const login = require('./login');
+const login = require('./Login/login');
 
 async function main() {
   const jwtToken = await login();
@@ -9,12 +15,12 @@ async function main() {
     {
       mode: 'FULL',
       exchangeTokens: {
-        NSE: ['3045']
+        NSE: ['1333']
       }
     },
     {
       headers: {
-        'X-PrivateKey': 'JLtRmt7v',
+        'X-PrivateKey': apiKey,
         'Accept': 'application/json',
         'X-SourceID': 'WEB',
         'X-ClientLocalIP': '192.168.1.35',
