@@ -1,6 +1,8 @@
-const { generate } = require('otplib');
+require('dotenv').config();
+const toptSecret = process.env.TOTP_SECRET;
 
-const TOTP_SECRET = 'JVHH7AAJPMBA542M5DK5EYZYOA';
+const { generate } = require('otplib');
+const TOTP_SECRET = toptSecret;
 
 async function otp() {
 
