@@ -6,11 +6,52 @@ const localIP = process.env.LOCAL_IP;
 const publicIP = process.env.PUBLIC_IP;
 const macAddress = process.env.MAC_ADDRESS;
 
+const fs = require('fs');
+const path = require('path');
 const axios = require('axios');
 const otp = require('./otp');
 
+const TOKEN_FILE = path.join(__dirname, 'token.json');
+
 let jwtToken = null;
 let jwtExpiry = 0;
+
+function loadToken() {
+    try {
+        if (!fs.existsSync(TOKEN_FILE)) {
+            return;
+        }
+
+        const storedData = JSON.parse(
+            fs.readFileSync(TOKEN_FILE, 'utf8')
+        );
+
+        jwtToken = storedData.jwtToken;
+        jwtExpiry = storedData.jwtExpiry;
+
+        console.log('Existing JWT loaded from token.json');
+
+    } catch (error) {
+        console.log('Unable to load saved JWT:', error.message);
+        jwtToken = null;
+        jwtExpiry = 0;
+    }
+}
+
+function saveToken(token, expiry) {
+    const tokenData = {
+        jwtToken: token,
+        jwtExpiry: expiry
+    };
+
+    fs.writeFileSync(
+        TOKEN_FILE,
+        JSON.stringify(tokenData, null, 4),
+        'utf8'
+    );
+
+    console.log('JWT saved to token.json');
+}
 
 function getTokenExpiry(token) {
     const payload = token.split('.')[1];
@@ -60,6 +101,8 @@ async function authenticate() {
     // console.log('Login Successful!');
     // console.log("JWT Token",jwtToken);
 
+    saveToken(jwtToken, jwtExpiry);
+
     console.log(
         'JWT expires at:',
         new Date(jwtExpiry).toLocaleString('en-IN', {
@@ -83,6 +126,8 @@ async function getValidToken() {
 
     return await authenticate();
 }
+
+loadToken();
 
 module.exports = {
     authenticate,
