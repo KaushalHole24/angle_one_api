@@ -1,4 +1,9 @@
-require('dotenv').config();
+const path = require('path');
+
+require('dotenv').config({
+    path: path.join(__dirname, '..', 'config', '.env')
+});
+
 const clientID = process.env.CLIENT_ID;
 const clientPIN = process.env.CLIENT_PIN;
 const apiKey = process.env.API_KEY;
@@ -7,11 +12,10 @@ const publicIP = process.env.PUBLIC_IP;
 const macAddress = process.env.MAC_ADDRESS;
 
 const fs = require('fs');
-const path = require('path');
 const axios = require('axios');
 const otp = require('./otp');
 
-const TOKEN_FILE = path.join(__dirname, 'token.json');
+const TOKEN_FILE = path.join(__dirname, '..','config','token.json');
 
 let jwtToken = null;
 let jwtExpiry = 0;

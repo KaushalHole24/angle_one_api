@@ -1,4 +1,9 @@
-require('dotenv').config();
+const path = require('path');
+
+require('dotenv').config({
+    path: path.join(__dirname, '..', 'config', '.env')
+});
+
 const toptSecret = process.env.TOTP_SECRET;
 
 const { generate } = require('otplib');
